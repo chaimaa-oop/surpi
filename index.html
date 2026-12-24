@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>باقة ورد لليندا</title>
+<meta name="claude:search" content="هدية تفاعلية بالعربية لليندا: باقة ورد من نقاط ضوئية ثلاثية الأبعاد تتجمع وتدور، مع أبيات شعر. Interactive 3D particle flower bouquet greeting.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#07040f;color:#fff3f6;font-family:Amiri,serif;overflow:hidden;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+h1,#verse,#start{position:fixed;left:0;right:0;margin:auto;pointer-events:none}
+h1{top:calc(3vh + env(safe-area-inset-top,0px));font:700 clamp(2.5rem,min(13vw,9vh),5rem)/1.3 "Aref Ruqaa",serif;text-shadow:0 0 30px #ff4f8b;opacity:0;transition:opacity 2s 2s}
+#verse{bottom:calc(6vh + env(safe-area-inset-bottom,0px));font-size:clamp(1.15rem,min(5vw,3vh),1.7rem);line-height:1.8;padding:0 1rem;text-shadow:0 0 12px #000,0 0 24px #ff4f8b;transition:opacity .8s,filter .8s}
+#verse.off{opacity:0;filter:blur(10px)}
+#start{top:45%;width:max-content;pointer-events:auto;font:1.6rem "Aref Ruqaa",serif;color:#fff;background:#ff4f8b22;border:1px solid #ff8fb5;border-radius:3rem;padding:.6rem 2rem;box-shadow:0 0 40px #ff4f8b88;cursor:pointer}
+#sign{position:fixed;left:0;right:0;bottom:calc(2vh + env(safe-area-inset-bottom,0px));font:700 1.3rem "Aref Ruqaa",serif;color:#ffd9a0;text-shadow:0 0 16px #ff4f8b;pointer-events:none;opacity:0;transition:opacity 2s 4s}
+#verse{margin-bottom:2rem}
+.on h1,.on #sign{opacity:1}.on #start{display:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="باقة ورد متحركة"></canvas>
+<h1>ليندا</h1>
+<div id="sign">من أعز أصدقائك سامي ❤</div>
+<div id="verse" class="off" aria-live="polite"></div>
+<button id="start">ليندا، حلّي هديتك</button>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),R=Math.random,T=Math.PI*2,P=[];
+let W,H,rot=0,drag=null,began=0;
+const size=()=>{const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)};
+addEventListener('resize',size);size();
+const add=(x,y,z,col,s=1.6)=>P.push({t:[x,y,z],p:[(R()-.5)*900,(R()-.5)*900,(R()-.5)*900],col,s,k:.015+R()*.03,f:R()*T});
+const norm=v=>{const l=Math.hypot(...v);return v.map(a=>a/l)};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+[[0,125,10,'#ff2f6d'],[-68,95,35,'#ff8fb5'],[70,92,30,'#ffb36b'],[-32,70,75,'#fff0f3'],[42,55,72,'#d9275f'],[-85,50,-30,'#b98cff'],[80,45,-35,'#ff6f91'],[0,85,-70,'#ff9ec4']].forEach(([x,y,z,col])=>{
+  const d=norm([x,y+60,z+25]),u=norm(cross(d,[0,0,1])),w=cross(u,d);
+  for(let l=1;l<=5;l++)for(let i=0;i<l*42;i++){
+    const a=R()*T,edge=i%3==0,v=edge?1:Math.sqrt(R()),wave=.75+.25*Math.abs(Math.sin(a*(l<3?1.5:2.5)+l*1.9));
+    const r=l*8*v*wave,h=18-l*5+v*v*l*5;
+    const q=[x,y,z].map((o,j)=>o+u[j]*Math.cos(a)*r+d[j]*h+w[j]*Math.sin(a)*r);
+    add(...q,edge?col:col+'99',edge?1.9:1.4);
+  }
+  for(let i=0;i<90;i++){const t=i/90;add(x*t*t,-140*(1-t)+y*t,z*t*t,'#3fbf7f')}
+});
+for(let i=0;i<260;i++){const a=R()*T,r=70+R()*55,t=R();add(Math.cos(a)*r*(.8+t*.3),20+R()*50-t*20,Math.sin(a)*r*.7,'#2f9e6a')}
+for(let i=0;i<1300;i++){const t=R(),a=i%2?Math.floor(R()*14)/14*T:R()*T,r=12+t*t*25+t*60;add(Math.cos(a)*r,-130+t*135+(t>.95?Math.sin(a*7)*9:0),Math.sin(a)*r*.8,'#e8c39a88',1.3)}
+for(let i=0;i<300;i++){const a=R()*T,s=i%2?1:-1,t=R();add(i<200?Math.sin(t*Math.PI)*45*s:s*t*30,i<200?-95+Math.sin(t*T)*16:-95-t*75,35,'#ff4f8b',2)}
+const V=document.getElementById('verse');
+V.innerHTML=['ليندا، وفي اسمِكِ رِقَّةٌ وبَهاءُ','والوردُ مِنْ خَجَلٍ لديكِ يُضاءُ','أهديكِ باقتَهُ، وأعلمُ أنَّما','أنتِ الربيعُ، وما سِواكِ شتاءُ'].join('<br>');
+document.getElementById('start').onclick=()=>{document.body.classList.add('on');began=1;setTimeout(()=>V.classList.remove('off'),2200)};
+let moved=0;
+c.onpointerdown=e=>{drag=e.clientX;moved=0};
+c.onpointermove=e=>{if(drag!==null){const d=e.clientX-drag;rot+=d*.01;moved+=Math.abs(d);drag=e.clientX}};
+c.onpointerup=c.onpointercancel=()=>{if(began&&moved<6)P.forEach(p=>p.p=p.p.map(a=>a+(R()-.5)*260));drag=null};
+function frame(ms){
+  g.globalCompositeOperation='source-over';g.fillStyle='rgba(7,4,15,.4)';g.fillRect(0,0,W,H);
+  g.globalCompositeOperation='lighter';
+  const a=rot+Math.sin(ms/2600)*.6,cs=Math.cos(a),sn=Math.sin(a),S=Math.min(W/290,H/640);
+  for(const p of P){
+    if(began)for(let j=0;j<3;j++)p.p[j]+=(p.t[j]-p.p[j])*p.k;
+    else{p.p[1]+=.3;if(p.p[1]>450)p.p[1]=-450}
+    const [x,y,z]=p.p,X=x*cs+z*sn,Z=z*cs-x*sn,k=600/(600-Z)*S,s=p.s*k*(.85+.25*Math.sin(ms/400+p.f));
+    g.fillStyle=p.col;g.fillRect(W/2+X*k,H*.41-y*k,s,s);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
