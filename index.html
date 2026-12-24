@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title> باقة ورد لدعاء </title>
-<meta name="claude:search" content="هدية تفاعلية بالعربية لدعاء: باقة ورد من نقاط ضوئية ثلاثية الأبعاد تتجمع وتدور، مع أبيات شعر. Interactive 3D particle flower bouquet greeting.">
+<title> باقة ورد لليندا </title>
+<meta name="claude:search" content="هدية تفاعلية بالعربية لليندا: باقة ورد من نقاط ضوئية ثلاثية الأبعاد تتجمع وتدور، مع أبيات شعر. Interactive 3D particle flower bouquet greeting.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -23,10 +23,10 @@ h1{top:calc(3vh + env(safe-area-inset-top,0px));font:700 clamp(2.5rem,min(13vw,9
 </head>
 <body>
 <canvas id="c" aria-label="باقة ورد متحركة"></canvas>
-<h1>دعاء</h1>
+<h1>ليندا</h1>
 <div id="sign">من خالد ❤</div>
 <div id="verse" class="off" aria-live="polite"></div>
-<button id="start">دعاء، حلّي هديتك</button>
+<button id="start">ليندا، حلّي هديتك</button>
 <script>
 const c=document.getElementById('c'),g=c.getContext('2d'),R=Math.random,T=Math.PI*2,P=[];
 let W,H,rot=0,drag=null,began=0;
@@ -49,7 +49,7 @@ for(let i=0;i<260;i++){const a=R()*T,r=70+R()*55,t=R();add(Math.cos(a)*r*(.8+t*.
 for(let i=0;i<1300;i++){const t=R(),a=i%2?Math.floor(R()*14)/14*T:R()*T,r=12+t*t*25+t*60;add(Math.cos(a)*r,-130+t*135+(t>.95?Math.sin(a*7)*9:0),Math.sin(a)*r*.8,'#e8c39a88',1.3)}
 for(let i=0;i<300;i++){const a=R()*T,s=i%2?1:-1,t=R();add(i<200?Math.sin(t*Math.PI)*45*s:s*t*30,i<200?-95+Math.sin(t*T)*16:-95-t*75,35,'#ff4f8b',2)}
 const V=document.getElementById('verse');
-V.innerHTML=['دعاء، وفي اسمِكِ رِقَّةٌ وبَهاءُ','والوردُ مِنْ خَجَلٍ لديكِ يُضاءُ','أهديكِ باقتَهُ، وأعلمُ أنَّما','أنتِ الربيعُ، وما سِواكِ شتاءُ'].join('<br>');
+V.innerHTML=['ليندا، وفي اسمِكِ رِقَّةٌ وبَهاءُ','والوردُ مِنْ خَجَلٍ لديكِ يُضاءُ','أهديكِ باقتَهُ، وأعلمُ أنَّما','أنتِ الربيعُ، وما سِواكِ شتاءُ'].join('<br>');
 document.getElementById('start').onclick=()=>{document.body.classList.add('on');began=1;setTimeout(()=>V.classList.remove('off'),2200)};
 let moved=0;
 c.onpointerdown=e=>{drag=e.clientX;moved=0};
